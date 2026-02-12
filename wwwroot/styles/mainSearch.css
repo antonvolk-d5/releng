@@ -1,0 +1,42 @@
+.search-form {
+  position: relative;
+  width: 500px;
+  border-radius: 25px;
+  background-color: #fff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  overflow: hidden; /* Скрывает выступающие части */
+}
+.search-input {
+  width: calc(100% - 40px); /* Учитываем размер кнопки */
+  padding: 10px 15px;
+  border: none;
+  outline: none; /* Убираем синюю рамку при фокусе */
+  font-size: 16px;
+  background: transparent;
+  color: #333;
+}
+.search-button {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 40px;
+  background: #3498db;
+  border: none;
+  border-radius: 0 25px 25px 0;
+  cursor: pointer;
+  color: #fff; /* Цвет иконки */
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.search-form.focus {
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+.search-button:hover {
+    background-color: #2980b9;
+}
+.search-input:focus + .search-button {
+  background: #2980b9;
+}

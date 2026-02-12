@@ -1,0 +1,199 @@
+﻿@using releng.Models;
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <script type="importmap"></script>
+    
+    <link rel="stylesheet" href="~/styles/style.css">
+    <link rel="stylesheet" href="~/styles/mainSearch.css">
+    <link rel="stylesheet" href="~/styles/button.css">
+    <link rel="stylesheet" href="~/styles/ProdCardStyle.css">
+    <link rel="stylesheet" href="~/styles/login.css">
+    <link rel="stylesheet" href="~/styles/footer.css">
+    <link rel="stylesheet" href="~/styles/cart.css">
+    <link rel="stylesheet" href="~/styles/prodDet.css">
+    <title>@ViewBag.Title</title>
+</head>
+<body>
+    <div id="pannel" class="wrapper">
+        <div id="pannelCon_l"><label style="font-size: 40px;">RusMon</label></div>
+        <div id="pannelCon_r">
+            <div style="margin: 0.5%;">
+                <form class="search-form">
+                    <input type="search" placeholder="Поиск..." class="search-input">
+                    <button type="submit" class="search-button">
+                        <img src="~/img/search.png" width="20">
+                        <span class="icon-search"></span>
+                    </button>
+                </form>
+            </div>
+            <!-- <div>
+                <Button type="submit"
+                    id="btn_entrance"
+                    style="
+                        padding-inline:0;
+                        margin: 5px;">
+                    <img src="img/notify.png" alt="123" width="30">
+                </Button>
+            </div> -->
+
+            <div>
+                <Button class="cart-button" id="open-card" type="submit" style="margin: 5px;">
+                    <img src="~/img/card.png" alt="123" width="30">
+                    <span class="notification-badge hidden">0</span>
+                </Button>
+                <!-- Сайдбар корзины -->
+                <div id="mainCard" class="cart"></div>
+                <div id="cart-sidebar" class="cart-sidebar scroll-container">
+                    <span class="close-button-cart">&times;</span>
+                    <div style="margin-bottom: 15%;">
+                        <h2>Корзина</h2>
+                        <ul id="cart-items"></ul>
+                        <p>Итого: <span id="cart-total">0</span> руб.</p>
+                    </div>
+                    <form action="./checkout" method="POST" class="checkout-form">
+                        <button type="submit" class="checkout-button">Перейти к оформлению заказа</button>
+                    </form>
+                </div>
+            </div>
+
+            <div>
+                <Button class="login-btn" id="openModal" type="submit" style="margin: 5px;">
+                    <label style="display: flex; margin-right: 10% ;">Вход</label>
+                    <img src="~/img/login.png" alt="123" width="30">
+                </Button>
+                <!-- Модальное окно -->
+                <div id="loginModal" class="modal">
+                    <div class="tabs-container">
+                        <div class="modal-content">
+                            @* <span class="close-button">&times;</span>
+                            <input type="radio" id="tab-login" name="tabs" checked hidden>
+                            <input type="radio" id="tab-register" name="tabs" hidden>
+
+                            <div class="tab-header">
+                                <label for="tab-login" class="tab-label">Вход</label>
+                                <label for="tab-register" class="tab-label">Регистрация</label>
+                            </div> *@
+                            <partial name="_LoginPartial" />
+                            <div class="tab-content">
+                                <div class="tab-pane" id="login-content">
+                                    @* <div class="row">
+                                        <div class="col-md-4">
+                                            <!-- Форма входа -->
+                                            <form asp-action="Login">
+                                                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                                                <div class="form-group">
+                                                    <input asp-for="Login" type="text" placeholder="Логин" required class="form-control">
+                                                    <span asp-validation-for="Login" class="text-danger"></span>
+                                                </div>
+                                                <div class="form-group">
+                                                    <input asp-for="Passwd" type="password" placeholder="Пароль" required class="form-control">
+                                                    <span asp-validation-for="Passwd" class="text-danger"></span>
+                                                </div>
+                                                <div class="form-group">
+                                                    <button type="submit">Войти</button>
+                                                </div>
+                                                <div class="form-group">
+                                                    <a href="#" class="forgot-password">Забыли пароль?</a>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div> *@
+
+                                    @* @RenderSection("Login") *@
+
+                                    @* <!-- Форма входа -->
+                                    <form>
+                                        <input type="text" placeholder="Логин" required>
+                                        <input type="password" placeholder="Пароль" required>
+                                        <button type="submit">Войти</button>
+                                        <a href="#" class="forgot-password">Забыли пароль?</a>
+                                    </form> *@
+                                </div>
+                                <div class="tab-pane" id="register-content">
+                                    <!-- форма регистрации -->
+                                    <div id="popup-overlay" class="popup-overlay">
+                                        <div id="registration-popup" class="registration-popup">
+                                            <span class="close-btn" onclick="closePopup()">&times;</span>
+                                            <form>
+                                                <input type="text" placeholder="Логин" required>
+                                                <input type="email" placeholder="Email" required>
+                                                <input type="password" placeholder="Пароль" required>
+                                                <button type="submit">Зарегистрироваться</button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <a asp-area="" asp-controller="Products" asp-action="Index"> @* style="display: none;" *@
+                    <Button class="login-btn" type="submit" style="margin: 5px; background-color: orangered;">
+						<label style="display: flex; margin-right: 10% ;">!</label>
+					</Button>
+                </a>
+               
+            </div>
+            
+        </div>
+    </div>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-buttons">
+            <a href="#" id="scroll-to-top" class="scroll-btn" title="Наверх">↑</a><!--&#9650;-->
+            <a href="#" id="scroll-to-bottom" class="scroll-btn" title="Вниз">↓</a><!--&#9660;-->
+        </div>
+        <div class="footer-content">
+            <div class="footer-section about">
+                <h3>О нас</h3>
+                <p>Краткое описание компании или проекта.</p>
+            </div>
+            <div class="footer-section links">
+                <h3>Навигация</h3>
+                <ul>
+                    <li><a href="#">Главная</a></li>
+                    <li><a href="#">Услуги</a></li>
+                    <li><a href="#">Контакты</a></li>
+                </ul>
+            </div>
+            <div class="footer-section contact">
+                <h3>Контакты</h3>
+                <p>Email: info@example.com</p>
+                <p>Телефон: +7 (XXX) XXX-XX-XX</p>
+            </div>
+            <div class="footer-section social">
+                <h3>Социальные сети</h3>
+                <!-- Ссылки на соцсети с иконками -->
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; <span id="currentYear"></span>, RusMon. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+    </script>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script src="~/scripts/footer.js"></script>
+    <script src="~/scripts/cart.js"></script>
+    <script src="~/scripts/login.js"></script>
+    @* <script src="~/scripts/jwt.js"></script> *@
+    <script src="~/scripts/prodDet.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

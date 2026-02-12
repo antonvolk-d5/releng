@@ -1,0 +1,75 @@
+﻿@model releng.Models.Client
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<div id="mainProductCard">
+   @{int i = 0;}
+    @foreach (var item in Model.products!)
+    {
+        
+        if (i >= 6) continue;
+        else i++;
+            <div id="productCard" class="product-card">
+                <a asp-action="Details" asp-route-id="@item.Id">
+                    <div>
+                        <div class="product-image">
+                            <img src="@Html.DisplayFor(modelItem => item.ImgMain)" alt="Название товара">
+                        </div>
+                        <div class="product-info">
+                            <h2 class="product-title">@Html.DisplayFor(modelItem => item.Nominal) @Html.DisplayFor(modelItem => item.Year)</h2>
+                            <p class="product-description">@Html.DisplayFor(modelItem => item.Description)</p>
+                            <span class="product-price">@Html.DisplayFor(modelItem => item.Price)</span>
+                        </div>
+                    </div>
+                </a>
+                <button class="add-to-cart"
+                        data-image-src="@Html.DisplayFor(modelItem => item.ImgMain)"
+                        data-name="@Html.DisplayFor(modelItem => item.Nominal) @Html.DisplayFor(modelItem => item.Year)"
+                        data-price="@Html.DisplayFor(modelItem => item.Price)">
+                    Добавить в корзину
+                </button>
+            </div>
+    }
+    
+    <div id="productCard_parant">
+        <button id="productCard_btn">
+            <img src="img/further.png" alt="" width="30">
+        </button>
+    </div>
+</div>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+@* <table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.UserId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ConnectionDate)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.UserId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ConnectionDate)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table> *@

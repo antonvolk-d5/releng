@@ -1,0 +1,30 @@
+.footer-buttons {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 500;
+    display: none; /* Скрыты по умолчанию */
+}
+
+.scroll-btn {
+    display: block;
+    width: 40px;
+    height: 40px;
+    background-color: #007bff;
+    color: white;
+    text-align: center;
+    line-height: 40px; /* Центрирование текста/иконки */
+    border-radius: 50%;
+    text-decoration: none;
+    margin-top: 10px;
+    font-size: 20px;
+    transition: background-color 0.3s ease;
+}
+
+.scroll-btn:hover {
+    background-color: #0056b3;
+}
+
+.show-btn {
+    display: block;
+}

@@ -1,0 +1,92 @@
+/* Контейнер модального окна */
+.cart {
+    display: none; 
+    z-index: 1000; 
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    overflow: auto; 
+    background-color: rgba(0,0,0,0.5); 
+    /* Анимация появления (опционально) */
+    animation: fadeIn 0.3s ease-out;
+}
+/* Содержимое модального окна */
+.cart-sidebar {
+    position: fixed;
+    right: -600px; 
+    top: 0;
+    width: 500px;
+    height: 100%;
+    background: #fff;
+    box-shadow: -2px 0 5px rgba(0,0,0,0.5);
+    transition: right 0.3s ease; 
+    padding: 20px;
+    z-index: 1000;
+}
+        
+/* Анимация */
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+.cart.show {
+    position: fixed;
+    display: block;
+    right: 0; 
+}
+.cart-sidebar.active {
+    right: 0; 
+}
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    margin-left: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.close-button-cart{
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+.close-button-cart:hover,
+.close-button-cart:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.checkout-form{
+    position: fixed;
+    bottom: 2%;
+    width: 500px;
+}
+
+.checkout-button {
+    background-color: #007bff; /* Синий фон */
+    color: white; /* Белый текст */
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease; /* Плавный переход */
+}
+
+.checkout-button:hover {
+    background-color: #0056b3; /* Темнее синий при наведении */
+}
+
+.checkout-button:active {
+    background-color: #004085; /* Еще темнее при нажатии */
+}
+
+.scroll-container {
+    height: 98%; /* Фиксированная высота, контент может быть больше */
+    overflow-y: auto; /* Появляется вертикальная полоса прокрутки, если контент не помещается */
+    /* Или: overflow: auto; // Автоматическая прокрутка по обеим осям, если нужно */
+    /* Или: overflow-x: scroll; // Всегда видна горизонтальная прокрутка, но лучше использовать auto или hidden */
+    border: 1px solid #ccc;
+    padding: 10px;
+}

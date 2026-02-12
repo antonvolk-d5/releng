@@ -1,0 +1,49 @@
+﻿.prodDet-container {
+    display: flex;
+    overflow: hidden;
+    margin-left:10%;
+    margin-bottom:2%
+}
+
+.prodDet-imgList {
+    flex: 1;
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+.prodDet_imgMain {
+    flex: 4;
+    max-height: 80vh;
+    margin-right: 2%;
+}
+
+.prodDet_secInfo {
+    flex: 5;
+}
+
+.prodDet-imgList img {
+    width: 90%;
+    height: auto;
+    cursor: pointer;
+    border: 2px solid transparent;
+    border-radius: 4px;
+    transition: border-color 0.3s;
+}
+
+.prodDet_imgMain img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.prodDet-imgList img:hover {
+    border-color: #007bff;
+}
+
+.prodDet-imgList img.active {
+    border-color: #007bff;
+}
+
+.prodDet-imgList::-webkit-scrollbar {
+    display: none;
+}

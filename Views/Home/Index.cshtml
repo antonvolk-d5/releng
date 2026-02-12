@@ -1,0 +1,167 @@
+﻿@model releng.Models.Client
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+
+@* @if (Layout == "_Layout")
+{
+    <div class="text-center">
+        <h1 class="display-4">Welcome</h1>
+        <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    </div>
+}
+else
+{ *@
+    <div id="mainBanners">
+        <div id="bannersChild"><img src="img/banner1.png" width="100%"></div>
+        <div id="bannersChild"><img src="img/banner2.png" width="100%"></div>
+        <div id="bannersChild"><img src="img/banner3.png" width="100%"></div>
+        <div id="bannersChild"><img src="img/banner4.png" width="100%"></div>
+    </div>
+    <div>
+        <div id="selectCotologText"><label style="margin-left: 5%;">Новинки</label></div>
+        <div id="mainProductCard">
+            @{
+                int c_1 = 0;
+            }
+            @foreach (var item in Model.products!)
+            {
+            if (item.CategoryId != 1) continue;
+            if (c_1 >= 6) continue;
+            else c_1++;
+                <div id="productCard" class="product-card"style="text-decoration:none;">
+                <a class="nav-link text-dark" asp-controller="Home" asp-action="ProductDetails" asp-route-id="@item.Id" style="text-decoration:none;">
+                        <div>
+                            <div class="product-image">
+                                <img src="@Html.DisplayFor(modelItem => item.ImgMain)" alt="Название товара">
+                            </div>
+                            <div class="product-info">
+                                <h2 class="product-title">@Html.DisplayFor(modelItem => item.Nominal) @Html.DisplayFor(modelItem => item.Year)</h2>
+                                <p class="product-description">@Html.DisplayFor(modelItem => item.Description)</p>
+                                <span class="product-price">@Html.DisplayFor(modelItem => item.Price)</span>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart"
+                            data-image-src="@Html.DisplayFor(modelItem => item.ImgMain)"
+                            data-name="@Html.DisplayFor(modelItem => item.Nominal) @Html.DisplayFor(modelItem => item.Year)"
+                            data-price="@Html.DisplayFor(modelItem => item.Price)">
+                        Добавить в корзину
+                    </button>
+                </div>
+            }
+            <div id="productCard_parant">
+                <button id="productCard_btn">
+                <img src="img/further right.png" alt="" width="30">
+                </button>
+            </div>
+        </div>
+        <div id="selectCotologText"><label style="margin-left: 5%;">Монеты</label></div>
+        <div id="mainProductCard">
+            @{
+                int c_2 = 0;
+            }
+            @foreach (var item in Model.products!)
+            {
+                if (item.CategoryId != 2) continue;
+                if (c_2 >= 6) continue;
+                else c_2++;
+            <div id="productCard" class="product-card" style="text-decoration:none;">
+                    <a asp-action="ProductDetails" asp-route-id="@item.Id" style="text-decoration:none;">
+                        <div>
+                            <div class="product-image">
+                                <img src="@Html.DisplayFor(modelItem => item.ImgMain)" alt="Название товара">
+                            </div>
+                            <div class="product-info">
+                                <h2 class="product-title">@Html.DisplayFor(modelItem => item.Nominal) @Html.DisplayFor(modelItem => item.Year)</h2>
+                                <p class="product-description">@Html.DisplayFor(modelItem => item.Description)</p>
+                                <span class="product-price">@Html.DisplayFor(modelItem => item.Price)</span>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart"
+                            data-image-src="@Html.DisplayFor(modelItem => item.ImgMain)"
+                            data-name="@Html.DisplayFor(modelItem => item.Nominal) @Html.DisplayFor(modelItem => item.Year)"
+                            data-price="@Html.DisplayFor(modelItem => item.Price)">
+                        Добавить в корзину
+                    </button>
+                </div>
+            }
+            <div id="productCard_parant">
+                <button id="productCard_btn">
+                    <img src="img/further right.png" alt="" width="30">
+                </button>
+            </div>
+        </div>
+       
+        <div id="selectCotologText"><label style="margin-left: 5%;">Банкноты</label></div>
+        <div id="mainProductCard">
+            @{
+                int c_3 = 0;
+            }
+            @foreach (var item in Model.products!)
+            {
+                if (item.CategoryId != 3) continue;
+                if (c_3 >= 6) continue;
+                else c_3++;
+            <div id="productCard" class="product-card" style="text-decoration:none;">
+                <a asp-action="ProductDetails" asp-route-id="@item.Id" style="text-decoration:none;">
+                        <div>
+                            <div class="product-image">
+                                <img src="@Html.DisplayFor(modelItem => item.ImgMain)" alt="Название товара">
+                            </div>
+                            <div class="product-info">
+                                <h2 class="product-title">@Html.DisplayFor(modelItem => item.Nominal) @Html.DisplayFor(modelItem => item.Year)</h2>
+                                <p class="product-description">@Html.DisplayFor(modelItem => item.Description)</p>
+                                <span class="product-price">@Html.DisplayFor(modelItem => item.Price)</span>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="add-to-cart"
+                            data-image-src="@Html.DisplayFor(modelItem => item.ImgMain)"
+                            data-name="@Html.DisplayFor(modelItem => item.Nominal) @Html.DisplayFor(modelItem => item.Year)"
+                            data-price="@Html.DisplayFor(modelItem => item.Price)">
+                        Добавить в корзину
+                    </button>
+                </div>
+            }
+            <div id="productCard_parant">
+                <button id="productCard_btn">
+                    <img src="img/further right.png" alt="" width="30">
+                </button>
+            </div>
+        </div>
+        
+        <div class="product-added-message">Товар добавлен!</div>
+    </div>
+
+    @* @section Login {
+        <div class="row">
+            <div class="col-md-4">
+                <!-- Форма входа -->
+                <div id="userInfo" style="display:none;">
+                    <p>Добро пожаловать <span id="login"></span>!</p>
+                    <input type="button" value="Выйти" id="logOut" />
+                </div>
+                <form asp-action="users" id="loginForm">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <div class="form-group">
+                        <input asp-for="Login" type="text" placeholder="Логин" required class="form-control" id="login">
+                        <span asp-validation-for="Login" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <input asp-for="Passwd" type="password" placeholder="Пароль" required class="form-control" id="password">
+                        <span asp-validation-for="Passwd" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <button type="submit" id="submitLogin">Войти</button>
+                    </div>
+                    <div class="form-group">
+                        <a href="#" class="forgot-password">Забыли пароль?</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    } *@
+@* } *@

@@ -1,0 +1,224 @@
+﻿@model releng.Models.Product
+@{
+    ViewData["Title"] = "ProductDetails";
+}
+
+<div style="display:flex; margin-left:2%">
+    <a asp-action="Index">
+        <button id="productCard_btn">
+            <img src="~/img/further left.png" alt="" width="30">
+        </button>
+    </a> На главную
+</div>
+<div class="prodDet-container">
+    <div class="prodDet-imgList">
+        <img src="~/@Html.DisplayFor(model => model.ImgMain)" alt="Миниатюра 1" data-full="/@Html.DisplayFor(model => model.ImgMain)">
+        @foreach (var item in Model.ListImg!)
+        {
+            if (item != null)
+            {
+                <img src="~/@Html.DisplayFor(modelItem => item)" alt="Миниатюра" data-full="/@Html.DisplayFor(modelItem => item)">
+            }
+        }
+    </div>
+    <div class="prodDet_imgMain">
+        <img id="mainImage" src="~/@Html.DisplayFor(model => model.ImgMain)" alt="Основное фото товара" class="main-image">
+    </div>
+    <div class="prodDet_secInfo">
+        <h1>@Html.DisplayFor(model => model.Nominal) @Html.DisplayFor(model => model.Year)</h1>
+        <p class="price">@Html.DisplayFor(model => model.Price) р</p>
+        <div class="description">
+            <h2>Описание</h2>
+            <p>@Html.DisplayFor(model => model.Description)</p>
+            <h2>Характеристики</h2>
+            <p>Артикул: @Html.DisplayFor(model => model.Article)</p>
+            <p>Номинал: @Html.DisplayFor(model => model.Nominal)</p>
+            <p>Год выпуска: @Html.DisplayFor(model => model.Year)</p>
+            <p>Состояние: @Html.DisplayFor(model => model.Grade)</p>
+            <p>Правитель: @Html.DisplayFor(model => model.Ruler)</p>
+        </div>
+        <button class="add-to-cart">Добавить в корзину</button>
+
+    </div>
+</div>
+
+@* <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> | *@
+
+
+@* <h1>ProductDetails</h1>
+
+<div>
+    <img src="~/@Html.DisplayFor(model => model.ImgMain)" alt="Название товара" width="300">
+</div>
+
+<div>
+    <h4>Product</h4>
+    <hr />
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Article)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Article)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Nominal)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Nominal)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Year)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Year)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Grade)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Grade)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Ruler)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Ruler)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Description)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Description)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.CategoryId)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.CategoryId)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.ImgMain)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.ImgMain)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.ListImg)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.ListImg)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Price)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Price)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.PriceDiscount)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.PriceDiscount)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Index">Back to List</a>
+</div> *@
+
+
+
+@* <script>
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+</script>
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+
+<script src="./scripts/footer.js"></script>
+<script src="./scripts/cart.js"></script>
+<script src="./scripts/login.js"></script>
+<script src="./scripts/jwt.js"></script> *@
+
+@* @await RenderSectionAsync("Scripts", required: false) *@
+
+@*
+    <div>
+    <h4>Product</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.products![2].Article)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.products![2].Article)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.products![2].Nominal)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.products![2].Nominal)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.products![2].Year)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.products![2].Year)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.products![2].Grade)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.products![2].Grade)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.products![2].Ruler)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.products![2].Ruler)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.products![2].Description)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.products![2].Description)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.products![2].CategoryId)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.products![2].CategoryId)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.products![2].ImgMain)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.products![2].ImgMain)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.products![2].ListImg)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.products![2].ListImg)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.products![2].Price)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.products![2].Price)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.products![2].PriceDiscount)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.products![2].PriceDiscount)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+*@

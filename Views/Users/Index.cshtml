@@ -1,0 +1,76 @@
+﻿@model releng.Models.UserRoleViewModel
+@{
+    ViewData["Title"] = "Index";
+    Layout = "_Layout";
+}
+
+<h1>Users</h1>
+<form>
+    <a asp-action="Login" asp-route-id="">Login</a>
+</form>
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<form asp-controller="Users" asp-action="Index" method="get">
+    <p>
+        <select asp-for="UserRole" asp-items="Model.Roles">
+            <option value="">All</option>
+        </select>
+        <label>Email: <input type="text" asp-for="SearchString" /></label>
+        <input type="submit" value="Filter" />
+    </p>
+</form>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Users![0].Email)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Users![0].Login)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Users![0].Passwd)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Users![0].RegDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Users![0].LastLoginDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Users![0].RoleId)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Users!) {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Email)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Login)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Passwd)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.RegDate)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.LastLoginDate)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.RoleId)
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                    <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

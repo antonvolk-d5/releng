@@ -1,0 +1,63 @@
+/* Стили для кнопки корзины */
+.cart-button {
+    position: relative; /* Для позиционирования бейджа */
+    padding: 10px 20px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+.cart-button:hover {
+    background-color: #2980b9;
+}
+.cart-button:active {
+    background-color: #004085;
+    transform: translateY(1px); /* Немного опустить */
+}
+
+/* Стили для бейджа с числом товаров */
+.notification-badge {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background-color: red;
+    color: white;
+    border-radius: 50%; /* Круглая форма */
+    padding: 8px 8px;
+    font-size: 12px;
+    font-weight: bold;
+    display: flex; /* Чтобы центрировать цифру */
+    justify-content: center;
+    align-items: center;
+    min-width: 7px;
+    height: 7px;
+}
+
+
+
+/* Состояние видимости */
+.hidden {
+    display: none; /* Скрываем по умолчанию */
+}
+
+/* Стили для сообщения "Товар добавлен" (всплывающее) */
+.product-added-message {
+    position: fixed;
+    bottom: 20px;
+    right: 60px;
+    background-color: #333;
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.product-added-message.show {
+    opacity: 1;
+}

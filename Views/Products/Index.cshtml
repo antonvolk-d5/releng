@@ -1,0 +1,141 @@
+﻿@model releng.Models.ProductYearViewModel
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "_Layout";
+}
+
+@* <link rel="stylesheet" href="styles/style.css">
+<link rel="stylesheet" href="styles/mainSearch.css">
+<link rel="stylesheet" href="styles/button.css">
+<link rel="stylesheet" href="styles/ProdCardStyle.css">
+<link rel="stylesheet" href="styles/login.css">
+<link rel="stylesheet" href="styles/footer.css">
+<link rel="stylesheet" href="styles/cart.css"> *@
+
+
+<h1>Products</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<form asp-controller="Products" asp-action="Index" method="get">
+    <p>
+        <label>Year:
+        <select asp-for="ProductYear" asp-items="Model.Years">
+            <option value="">Все</option>
+			</select><label />
+        <label>Nominal: <input type="text" asp-for="SearchString" /></label>
+        <input type="submit" value="Filter" />
+    </p>
+</form>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Products![0].ImgMain)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Products![0].Article)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Products![0].Nominal)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Products![0].Year)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Products![0].Grade)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Products![0].Ruler)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Products![0].Description)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Products![0].CategoryId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Products![0].ListImg)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Products![0].Price)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Products![0].PriceDiscount)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Products!){
+            <tr>
+                <td>
+                    <img src="@Html.DisplayFor(modelItem => item.ImgMain)" width="40" />
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Article)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Nominal)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Year)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Grade)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Ruler)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Description)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.CategoryId)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ListImg)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Price)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.PriceDiscount)
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                    <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                    <a asp-action="Update" asp-route-id="@item.Id">Update</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+@* <div id="mainProductCard">
+   @{int i = 0;}
+    @foreach (var item in Model.Products!)
+    {
+        if (i >= 6) continue;
+        else i++;
+        <div id="productCard" class="product-card">
+            <div class="product-image">
+                <img src="@Html.DisplayFor(modelItem => item.ImgMain)" alt="Название товара">
+            </div>
+            <div class="product-info">
+                <h2 class="product-title">@Html.DisplayFor(modelItem => item.Nominal) @Html.DisplayFor(modelItem => item.Year)</h2>
+                <p class="product-description">@Html.DisplayFor(modelItem => item.Description)</p>
+                <span class="product-price">@Html.DisplayFor(modelItem => item.Price)</span>
+                <button class="add-to-cart" data-image-src="@Html.DisplayFor(modelItem => item.ImgMain)" data-name="Товар 1" data-price="100">Добавить в корзину</button>
+            </div>
+        </div>
+    }
+    
+    <div id="productCard_parant">
+        <button id="productCard_btn">
+            <img src="img/further.png" alt="" width="30">
+        </button>
+    </div>
+</div> *@
